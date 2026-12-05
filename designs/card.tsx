@@ -9,12 +9,12 @@ export default function MatchNightCard() {
   const line = (team: typeof match.home, side: 0 | 1) => (
     <Row style={{ alignItems: "center" }} stackOnMobile={false}>
       <Row style={{ gap: 16, alignItems: "center" }} stackOnMobile={false}>
-        <Text style={{ fontSize: 34, fontWeight: team === w ? 800 : 400, color: team === w ? "#FFFFFF" : "#8A9AB0" }}>
+        <Text style={{ fontSize: 34, fontWeight: team === w ? 800 : 400, color: team === w ? token("colors.primaryForeground") : token("colors.onInkDim") }}>
           {team.name}
         </Text>
         {team === w ? (
           <Text
-            style={{ fontSize: 18, fontWeight: 800, letterSpacing: 2, color: "#0E1B2C", backgroundColor: "#D7F23A", padding: [4, 0], borderRadius: 6, width: 78, textAlign: "center", flex: "none" }}
+            style={{ fontSize: 18, fontWeight: 800, letterSpacing: 2, color: token("colors.ink"), backgroundColor: token("colors.ball"), padding: [4, 0], borderRadius: 6, width: 78, textAlign: "center", flex: "none" }}
           >
             WON
           </Text>
@@ -27,7 +27,7 @@ export default function MatchNightCard() {
               fontSize: 40,
               textAlign: "center",
               fontWeight: sideWon(s, side) ? 800 : 400,
-              color: sideWon(s, side) ? "#D7F23A" : "#8A9AB0",
+              color: sideWon(s, side) ? token("colors.ball") : token("colors.onInkDim"),
             }}
           >
             {String(s[side])}
@@ -45,13 +45,13 @@ export default function MatchNightCard() {
       height={1080}
       lang="en"
       title={`${match.headline}: ${match.home.name} vs ${match.away.name}`}
-      style={{ backgroundColor: token("colors.ink"), color: "#FFFFFF", fontFamily: "Inter", padding: 64, gap: 28, justifyContent: "space-between" }}
+      style={{ backgroundColor: token("colors.ink"), color: token("colors.primaryForeground"), fontFamily: "Inter", padding: 64, gap: 28, justifyContent: "space-between" }}
     >
       <Column style={{ gap: 12 }}>
         <Text style={{ fontSize: 22, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: token("colors.ball") }}>
           {match.league} · {match.round}
         </Text>
-        <Heading level={1} style={{ fontSize: 76, lineHeight: 1.05, color: "#FFFFFF" }}>
+        <Heading level={1} style={{ fontSize: 76, lineHeight: 1.05, color: token("colors.primaryForeground") }}>
           {match.headline}
         </Heading>
       </Column>
@@ -59,7 +59,7 @@ export default function MatchNightCard() {
       <Column style={{ gap: 6 }}>
         {line(match.home, 0)}
         {line(match.away, 1)}
-        <Text style={{ fontSize: 22, color: "#8A9AB0", padding: [10, 0, 0, 0] }}>
+        <Text style={{ fontSize: 22, color: token("colors.onInkDim"), padding: [10, 0, 0, 0] }}>
           {`${setsWon(match, 0)}–${setsWon(match, 1)} in sets · ${match.court} · ${match.date}`}
         </Text>
       </Column>

@@ -15,7 +15,7 @@ export default function MatchNightScorecard() {
       margin={0}
       lang="en"
       title={`Scorecard: ${match.home.name} vs ${match.away.name}`}
-      style={{ gap: 4, backgroundColor: "#FFFFFF" }}
+      style={{ gap: 4, backgroundColor: token("colors.card") }}
     >
       <Hero m={match} imageWidth={460} />
       <Row style={{ gap: 4 }}>
