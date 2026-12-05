@@ -35,16 +35,11 @@ export const match = {
     // A solo portrait made for this card with scripts/hy-image.mjs (prompts/katharina-portrait.txt),
     // using her OFF THE GLASS crew sheet as the reference image.
     alt: "Katharina reaching high for the ball, OFF THE GLASS art",
-    // 800px copy for the email and page, where it shows at 220–400px.
     image: { src: `${REPO}/assets/katharina-portrait-800.jpg`, width: 800, height: 450 },
-    // Full size for the PDF, read from disk so it renders before the repo is pushed.
-    imagePrint: { src: "../assets/katharina-portrait.jpg", width: 1920, height: 1080 },
+    imagePrint: { src: "../assets/katharina-portrait.jpg", width: 1920, height: 1072 },
   },
-  // Full size for print and the share card.
   hero: { src: `${ART}/courts/leipzig.jpg`, width: 2560, height: 1440 },
-  // A 1600px copy for the web page.
   heroWeb: { src: `${REPO}/assets/leipzig-1600.jpg`, width: 1600, height: 900 },
-  // The email's shorter 16:7 crop of the same court, so the score shows sooner.
   heroBand: { src: `${REPO}/assets/leipzig-band.jpg`, width: 1200, height: 525 },
   next: {
     label: "Rematch: Week 13, same four, same glass",
