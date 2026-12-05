@@ -1,6 +1,5 @@
 import { Canvas, Column, Heading, Image, Row, Text, token } from "@hyper-elements/react";
-import { match, winner } from "../src/match";
-import { setsWon } from "../src/MatchNight";
+import { match, setsWon, sideWon, winner } from "../src/match";
 import { matchNight } from "../src/theme";
 import { interFonts } from "./fonts";
 
@@ -27,8 +26,8 @@ export default function MatchNightCard() {
             style={{
               fontSize: 40,
               textAlign: "center",
-              fontWeight: s[side] > s[1 - side] ? 800 : 400,
-              color: s[side] > s[1 - side] ? "#D7F23A" : "#8A9AB0",
+              fontWeight: sideWon(s, side) ? 800 : 400,
+              color: sideWon(s, side) ? "#D7F23A" : "#8A9AB0",
             }}
           >
             {String(s[side])}

@@ -55,7 +55,20 @@ export const match = {
 
 export type Match = typeof match;
 
-export const winner = (m: Match) => {
-  const won = m.sets.filter(([h, a]) => h > a).length;
-  return won * 2 > m.sets.length ? m.home : m.away;
+export const sideWon = (set: SetScore, side: 0 | 1) => set[side] > set[1 - side];
+
+export const setsWon = (m: Match, side: 0 | 1) => m.sets.filter((set) => sideWon(set, side)).length;
+
+export const winner = (m: Match): Team | null => {
+  const home = setsWon(m, 0);
+  const away = setsWon(m, 1);
+  if (home === away) return null;
+  return home > away ? m.home : m.away;
+};
+
+export const resultLine = (m: Match) => {
+  const w = winner(m);
+  if (!w) return `${m.home.name} and ${m.away.name} are level`;
+  const loser = w === m.home ? m.away : m.home;
+  return `${w.name} beat ${loser.name}`;
 };

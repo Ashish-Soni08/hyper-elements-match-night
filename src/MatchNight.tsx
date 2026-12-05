@@ -13,9 +13,8 @@
   Text,
   token,
 } from "@hyper-elements/react";
-import { type Match, winner } from "./match";
+import { type Match, resultLine, setsWon, sideWon, winner } from "./match";
 
-export const setsWon = (m: Match, side: 0 | 1) => m.sets.filter((s) => s[side] > s[1 - side]).length;
 export const setLine = (m: Match) => m.sets.map((s) => s.join("–")).join(", ");
 
 /** A small "WON" label beside the winning team: clearer than bold alone, and in every font. */
@@ -37,8 +36,6 @@ type HeroProps = {
 };
 
 export function Hero({ m, image = m.hero, imageWidth = "100%", showScore = false }: HeroProps) {
-  const w = winner(m);
-  const loser = w === m.home ? m.away : m.home;
   return (
     <Section
       tokens={{ colors: { foreground: "#FFFFFF" } }}
@@ -57,7 +54,7 @@ export function Hero({ m, image = m.hero, imageWidth = "100%", showScore = false
           </Column>
           <Column>
             <Text style={{ color: "#FFFFFF", fontWeight: 700 }}>
-              {w.name} beat {loser.name}
+              {resultLine(m)}
             </Text>
             <Text style={{ color: "#B8C4D3" }}>{setLine(m)}</Text>
           </Column>
@@ -85,8 +82,8 @@ export function Scoreline({ m, showTotal = true }: { m: Match; showTotal?: boole
             width: 44,
             textAlign: "center",
             fontSize: 20,
-            fontWeight: s[side] > s[1 - side] ? 800 : 400,
-            color: s[side] > s[1 - side] ? token("colors.foreground") : token("colors.muted"),
+            fontWeight: sideWon(s, side) ? 800 : 400,
+            color: sideWon(s, side) ? token("colors.foreground") : token("colors.muted"),
           }}
         >
           {String(s[side])}
