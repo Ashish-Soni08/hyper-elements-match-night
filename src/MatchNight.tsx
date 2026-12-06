@@ -14,6 +14,7 @@
   token,
 } from "@hyper-elements/react";
 import { type Match, resultLine, setsWon, sideWon, winner } from "./match";
+import { matchNight } from "./theme";
 
 export const setLine = (m: Match) => m.sets.map((s) => s.join("–")).join(", ");
 
@@ -38,7 +39,7 @@ type HeroProps = {
 export function Hero({ m, image = m.hero, imageWidth = "100%", showScore = false }: HeroProps) {
   return (
     <Section
-      tokens={{ colors: { foreground: "#FFFFFF" } }}
+      tokens={{ colors: { foreground: matchNight.colors.primaryForeground } }}
       style={{ apply: ["band"], backgroundColor: token("colors.ink") }}
     >
       <Text style={{ apply: ["eyebrow"], color: token("colors.ball") }}>
@@ -53,14 +54,14 @@ export function Hero({ m, image = m.hero, imageWidth = "100%", showScore = false
             </Heading>
           </Column>
           <Column>
-            <Text style={{ color: "#FFFFFF", fontWeight: 700 }}>
+            <Text style={{ color: token("colors.primaryForeground"), fontWeight: 700 }}>
               {resultLine(m)}
             </Text>
-            <Text style={{ color: "#B8C4D3" }}>{setLine(m)}</Text>
+            <Text style={{ color: token("colors.onInkMuted") }}>{setLine(m)}</Text>
           </Column>
         </Row>
       ) : (
-        <Text style={{ color: "#B8C4D3" }}>{m.summary}</Text>
+        <Text style={{ color: token("colors.onInkMuted") }}>{m.summary}</Text>
       )}
       <Image src={image} alt={`Padel court in ${m.court}`} style={{ width: imageWidth, borderRadius: 12, alignSelf: "center" }} />
     </Section>
@@ -218,7 +219,7 @@ export function NextFixture({ m }: { m: Match }) {
 export function Footer({ m }: { m: Match }) {
   return (
     <Column style={{ padding: [8, 40, 32, 40], gap: 8, alignItems: "center" }}>
-      <Divider style={{ borderTop: `3px solid #D7F23A`, width: 48 }} />
+      <Divider style={{ borderTop: { width: 3, style: "solid", color: token("colors.ball") }, width: 48 }} />
       <Text style={{ fontSize: 12, color: token("colors.muted"), textAlign: "center" }}>
         {m.league} · {m.court} · {m.date}
       </Text>

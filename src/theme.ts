@@ -1,17 +1,17 @@
 import { defineTheme } from "@hyper-elements/react";
 
-// Night-court palette: navy glass, court blue, ball yellow.
 export const matchNight = defineTheme({
   colors: {
     background: "#E9EEF4",
     foreground: "#0E1B2C",
     primary: "#1F6FEB",
-    // Darker blue: the button's hover, and small blue text on the grey ground (5.6:1 there; #1F6FEB is 4.0:1).
     primaryStrong: "#1858C4",
     primaryForeground: "#FFFFFF",
     muted: "#5B6B7F",
     border: "rgba(14, 27, 44, 0.08)",
     ink: "#0E1B2C",
+    onInkMuted: "#B8C4D3",
+    onInkDim: "#8A9AB0",
     ball: "#D7F23A",
     card: "#FFFFFF",
   },
@@ -33,7 +33,6 @@ export const matchNight = defineTheme({
     },
     Button: { borderRadius: 10, fontWeight: 700, padding: [14, 28], hover: { backgroundColor: "{colors.primaryStrong}" } },
   },
-  // Classic Outlook ignores alpha, so the email gets the same hairline pre-blended onto white.
   formats: { email: { colors: { border: "#ECEDEE" } } },
   styles: {
     band: { padding: [36, 40, 28, 40], gap: 12, mobile: { padding: [28, 20] } },
